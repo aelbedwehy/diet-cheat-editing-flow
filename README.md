@@ -16,4 +16,4 @@ No agent? Run `bash setup.sh`, then follow [`START.md`](START.md).
 
 Contents: [`START.md`](START.md) (tools + steps) · `setup.sh` · [`brand-kit/`](brand-kit/README.md) · [`AGENTS.md`](AGENTS.md) (agent rules).
 
-Private: the brand kit holds Diet & Cheat's logos. Share only with the team.
+Brand assets (logos, brand kit) belong to Diet & Cheat and are here for the team's editing work only. Fonts: see `brand-kit/fonts/` (OFL licences included; Hacen licence not verified).
