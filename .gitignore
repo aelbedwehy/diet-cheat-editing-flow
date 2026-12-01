@@ -1,0 +1,7 @@
+inbox/
+exports/
+.DS_Store
+*.mp4
+*.mov
+*.m4a
+*.wav

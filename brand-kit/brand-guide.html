@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diet & Cheat — Brand guide for video</title>
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url(fonts/BricolageGrotesque-Variable.ttf); font-weight: 200 800; }
+@font-face { font-family: "Inter"; src: url(fonts/Inter-Variable.ttf); font-weight: 100 900; }
+@font-face { font-family: "DM Mono"; src: url(fonts/DMMono-Medium.ttf); font-weight: 500; }
+@font-face { font-family: "Alexandria"; src: url(fonts/Alexandria-Variable.ttf); font-weight: 100 900; }
+@font-face { font-family: "Cairo"; src: url(fonts/Cairo-Variable.ttf); font-weight: 200 1000; }
+:root { --navy:#062C4A; --amber:#FFB521; --cyan:#01E4FC; --night:#151109; --cream:#FFFAF0; --ink:#0F172B; --steel:#5D9AD4; }
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Inter, sans-serif; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 297mm; height: 210mm; padding: 16mm 18mm; position: relative; overflow: hidden; page-break-after: always; }
+.p1 { background: var(--navy); }
+.p2 { background: var(--night); }
+.bolt { position: absolute; right: -40mm; top: 0; width: 170mm; height: 210mm; background: var(--amber);
+  clip-path: polygon(55% 0, 100% 0, 100% 100%, 20% 100%, 62% 60%, 10% 48%, 70% 28%); }
+.eyebrow { font: 500 9pt "DM Mono"; color: var(--amber); letter-spacing: .18em; text-transform: uppercase; }
+h1 { font: 800 54pt/0.92 "Bricolage Grotesque"; text-transform: uppercase; margin: 6mm 0 8mm; position: relative; }
+h2 { font: 800 20pt "Bricolage Grotesque"; text-transform: uppercase; margin: 2mm 0 5mm; }
+.c { color: var(--cyan); } .a { color: var(--amber); }
+.logo { height: 14mm; }
+.swatches { display: flex; gap: 4mm; position: relative; }
+.sw { width: 30mm; }
+.sw i { display: block; height: 22mm; border-radius: 2mm; border: .3mm solid rgba(255,255,255,.25); }
+.sw b { display: block; font: 600 8.5pt Inter; margin-top: 2mm; }
+.sw span { font: 500 8pt "DM Mono"; opacity: .8; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+.type div { margin-bottom: 4mm; }
+.type small { font: 500 7.5pt "DM Mono"; color: var(--amber); display: block; }
+ul { padding-left: 4mm; font-size: 9.5pt; line-height: 1.55; }
+.no li::marker { content: "✕  "; color: #ff6b5e; }
+.yes li::marker { content: "✓  "; color: var(--cyan); }
+.cta { display: inline-block; background: var(--amber); color: var(--navy); font: 800 13pt "Bricolage Grotesque"; padding: 3mm 7mm; border-radius: 2.5mm; }
+.ar { font-family: Alexandria; direction: rtl; }
+.foot { position: absolute; bottom: 9mm; left: 18mm; font: 500 7.5pt "DM Mono"; opacity: .6; }
+</style>
+</head>
+<body>
+<section class="page p1">
+  <div class="bolt"></div>
+  <img class="logo" src="logos/dnc-logo-on-dark.svg" alt="Diet & Cheat">
+  <h1><span class="c">Your</span><br><span class="a">coach,</span><br><span class="a">app.</span><br><span class="c">Your</span> <span class="a">results<span class="c">.</span></span></h1>
+  <p class="eyebrow">Palette · role → hex</p>
+  <div class="swatches" style="margin-top:4mm">
+    <div class="sw"><i style="background:var(--navy)"></i><b>Main · Navy</b><span>#062C4A</span></div>
+    <div class="sw"><i style="background:var(--amber)"></i><b>Secondary · Amber</b><span>#FFB521</span></div>
+    <div class="sw"><i style="background:var(--cyan)"></i><b>Accent · Cyan</b><span>#01E4FC</span></div>
+    <div class="sw"><i style="background:var(--night)"></i><b>Background · Night</b><span>#151109</span></div>
+    <div class="sw"><i style="background:#fff"></i><b>Text · White</b><span>#FFFFFF</span></div>
+    <div class="sw"><i style="background:var(--cream)"></i><b>Neutral · Cream</b><span>#FFFAF0</span></div>
+  </div>
+  <p class="foot">Diet & Cheat · brand guide for video · sourced from dietncheat.com 2026-12-02</p>
+</section>
+
+<section class="page p2">
+  <div class="grid">
+    <div class="type">
+      <p class="eyebrow">Typography</p>
+      <h2>Type <span class="a">system</span></h2>
+      <div><small>Display · Bricolage Grotesque 800 · UPPERCASE</small><span style="font:800 26pt 'Bricolage Grotesque'">GET STARTED NOW</span></div>
+      <div><small>Body · Inter 400</small><span style="font-size:11pt">Personalized, medically-supervised nutrition &amp; workout plans.</span></div>
+      <div><small>Label · DM Mono 500</small><span class="eyebrow">Why us · Real results</span></div>
+      <div><small>Arabic display · Alexandria 700</small><div class="ar" style="font-size:24pt;font-weight:700">دايت اند شيت</div></div>
+      <div><small>Arabic body · Cairo 400</small><div class="ar" style="font-family:Cairo;font-size:12pt">ليه الاف الاشخاص بيختاروا دايت اند شيت</div></div>
+      <p style="margin-top:6mm"><span class="cta">GET STARTED NOW</span></p>
+    </div>
+    <div>
+      <p class="eyebrow">Rules</p>
+      <h2>Do <span class="c">/</span> Don't</h2>
+      <ul class="yes">
+        <li>Dark grounds: navy or night. Cream only for calm light sections.</li>
+        <li>Headlines bold uppercase, amber and cyan alternating by line or word, colored period at the end.</li>
+        <li>Signature shape: sharp amber diagonal zig-zag across navy.</li>
+        <li>One CTA per frame: amber/cyan block, navy text.</li>
+        <li>Logo from the kit files; shield mark small, top-right.</li>
+        <li>Arabic in Egyptian coach voice, RTL, Alexandria + Cairo.</li>
+      </ul>
+      <ul class="no" style="margin-top:4mm">
+        <li>Logo orange #F58A29 outside the logo.</li>
+        <li>Redrawn, recolored, or AI-generated logos.</li>
+        <li>Invented numbers or claims. Quote the site only ("40,000+ active clients"); confirm prices.</li>
+        <li>Miracle promises, thin fonts, pastel wellness look, rounded blobs.</li>
+      </ul>
+      <p class="eyebrow" style="margin-top:7mm">Social variant (Instagram carousels)</p>
+      <div class="swatches" style="margin-top:3mm">
+        <div class="sw" style="width:22mm"><i style="background:#12181D;height:12mm"></i><span>#12181D</span></div>
+        <div class="sw" style="width:22mm"><i style="background:#F4B848;height:12mm"></i><span>#F4B848</span></div>
+        <div class="sw" style="width:22mm"><i style="background:#68E1F8;height:12mm"></i><span>#68E1F8</span></div>
+        <div class="sw" style="width:22mm"><i style="background:#A54643;height:12mm"></i><span>#A54643</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Single source of truth: frame.md</p>
+</section>
+</body>
+</html>
