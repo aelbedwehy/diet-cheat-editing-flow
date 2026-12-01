@@ -26,6 +26,7 @@ Optional extras (large, only if needed): `--with-tts` (Kokoro local voice), `--w
 | HyperFrames skills | Teach Claude Code / Codex to write HyperFrames compositions | `setup.sh` |
 | FFmpeg / FFprobe | Cut, convert, extract audio, read video info | `setup.sh` |
 | yt-dlp | Download reference videos (YouTube, Instagram, TikTok) | `setup.sh` |
+| Skill `download-video` | Paste a TikTok / Instagram link → MP4 in `inbox/` (`bash skills/download-video/download.sh <url>`) | this repo |
 | whisper-cpp | Local transcription; Arabic needs `-l ar -m large-v3` (or `medium`) | `setup.sh` |
 | HeyGen speech engine | Best for Egyptian Arabic, speaker labels; uses the HyperFrames plan | in the app / `--engine heygen` |
 | Brand kit | Diet & Cheat colors, fonts, logos, rules; `brand-kit/frame.md` = brand truth | this repo |
@@ -36,7 +37,7 @@ Not set up: YouTube **upload** (no API credentials), cloud render (`hyperframes 
 ## 3. Start an edit
 
 1. `bash setup.sh` → **READY**.
-2. Raw video → `inbox/` (or a link: `yt-dlp -o 'inbox/%(title)s.%(ext)s' <url>`).
+2. Raw video → `inbox/`, or paste a TikTok / Instagram link and the `download-video` skill saves it there.
 3. Transcribe: `hyperframes transcribe inbox/<file> -l ar -m large-v3 --to srt`
    (or `--engine heygen` for the best Egyptian Arabic).
 4. Brand kit, once per HyperFrames workspace: follow [`brand-kit/README.md`](brand-kit/README.md)

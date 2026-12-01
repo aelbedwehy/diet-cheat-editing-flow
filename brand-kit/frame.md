@@ -19,7 +19,14 @@ colors:
     cyan: "#68E1F8"
     steel: "#6CA5D0"
     brick: "#A54643"
+captions:   # PRIMARY on-video text style (Abdullah, 2026-12-02); ready CSS: captions.css; reference: reference/caption-style-reference.png
+  font: { family: "Hacen Saudi Arabia XL", file: fonts/HacenSaudiArabia-XL.ttf }
+  lead_line: { size: 0.55x, gradient_top: "#82C2E4", gradient_bottom: "#4D98C3" }   # small sky-blue line on top
+  punch_line: { size: 1x, gradient_top: "#F7E960", gradient_mid: "#F2C448", gradient_bottom: "#EEAE3E" }   # big yellow→amber line
+  outline: "#051217"   # hairline outline + soft dark glow
 fonts:
+  caption_arabic: { family: "Hacen Saudi Arabia XL", file: fonts/HacenSaudiArabia-XL.ttf }   # primary for all on-video Arabic text
+  caption_arabic_light: { family: "Hacen Saudi Arabia", file: fonts/HacenSaudiArabia.ttf }
   display_latin: { family: "Bricolage Grotesque", weights: [700, 800], file: fonts/BricolageGrotesque-Variable.ttf }
   body_latin: { family: "Inter", weights: [400, 500, 600], file: fonts/Inter-Variable.ttf }
   label_mono: { family: "DM Mono", weights: [400, 500], files: [fonts/DMMono-Regular.ttf, fonts/DMMono-Medium.ttf] }
@@ -52,7 +59,10 @@ and workout plans with daily coach follow-up, all in one app). Cairo-based.
 - One CTA per frame: amber or cyan block, navy text, bold uppercase ("GET STARTED NOW").
 - Small eyebrow labels in DM Mono, amber, uppercase, letter-spaced ("WHY US", "REAL RESULTS").
 - Diagonal amber zig-zag / lightning band as the signature graphic shape; angular, never rounded blobs.
-- Arabic: Alexandria bold for headlines, Cairo for body, right-to-left. Brand in Arabic: «دايت اند شيت».
+- **On-video captions and Arabic headlines (primary):** Hacen Saudi Arabia XL, two lines centered:
+  a small sky-blue lead line (`#82C2E4`→`#4D98C3`) over a big yellow→amber punch line
+  (`#F7E960`→`#EEAE3E`), hairline `#051217` outline + soft dark glow. Use `captions.css` as is.
+- Arabic UI/body text: Alexandria bold for secondary headings, Cairo for body, right-to-left. Brand in Arabic: «دايت اند شيت».
   Audience voice: Egyptian Arabic, direct light coach tone.
 - Logo: on-dark version over navy/night; on-light version over cream. Shield mark as a small
   top-right watermark (the carousel identity fixes it there).

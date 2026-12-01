@@ -14,8 +14,13 @@ A teammate sends a video; this flow gets it edited on-brand in HyperFrames Studi
 
 Answer from START.md section 2 and 3, plus a fresh `bash setup.sh --check`. Do not answer from memory.
 
+## When the user pastes a TikTok or Instagram link
+
+Use the `download-video` skill (`skills/download-video/SKILL.md`): it saves the video to `inbox/`.
+
 ## Rules
 
+- On-video text uses the primary caption style: `brand-kit/captions.css` (Hacen Saudi Arabia XL, blue lead line + yellow→amber punch line).
 - `brand-kit/frame.md` is the brand truth: exact hex and fonts, never approximate. Logos only from
   `brand-kit/logos/`; never redraw or generate them.
 - Never invent numbers, prices, or health claims. Quote dietncheat.com only, and confirm prices first.
@@ -29,6 +34,7 @@ Answer from START.md section 2 and 3, plus a fresh `bash setup.sh --check`. Do n
 | Path | What |
 | --- | --- |
 | [`START.md`](START.md) | Tools, setup, how to start an edit |
+| `skills/download-video/` | Skill: TikTok / Instagram link → `inbox/` (linked in `.claude/skills` and `.agents/skills`) |
 | `setup.sh` | Check + install tools (`--check` = report only) |
 | [`brand-kit/`](brand-kit/README.md) | HyperFrames brand kit: `frame.md`, logos, fonts, PDF guide, references, load steps |
 | `inbox/`, `exports/` | Local only (created by `setup.sh`) |

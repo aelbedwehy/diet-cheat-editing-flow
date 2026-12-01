@@ -9,8 +9,9 @@ approved Diet & Cheat carousel identity (`DESIGN.md` in the diet-cheat-carousel-
 | `brand-guide.pdf` | 2-page guide to attach under **Rules → brand guide PDF** |
 | `logos/` | Official site logos: `dnc-logo-on-dark.svg` + `dnc-logo-on-light.svg` (and 2400 px transparent PNG renders), `dnc-app-icon-512.png` (site icon); `dnc-shield-white.png` (carousel mark) |
 | `FRAMEY-PROMPT.md` | Paste into the HyperFrames agent to build the whole kit from this folder |
-| `fonts/` | Bricolage Grotesque, Inter, DM Mono, Alexandria, Cairo (all SIL OFL, licences included) |
+| `fonts/` | **Hacen Saudi Arabia XL (primary captions)**, Bricolage Grotesque, Inter, DM Mono, Alexandria, Cairo (all SIL OFL, licences included) |
 | `reference/` | Site screenshot + 5 approved carousel style frames |
+| `captions.css` | Ready primary caption style (blue lead line + yellow→amber punch line); `caption-sample.html` shows it next to the reference |
 | `brand-guide.html` | Source of the PDF (rebuild command below) |
 
 ## Load it into HyperFrames Studio
@@ -24,7 +25,7 @@ Brand kits need sign-in, and only a workspace owner/admin can change them.
      Text `#FFFFFF` · Background `#151109` · Neutral `#FFFAF0`. Delete anything else the scan added.
    - **Logos:** Main logo = `logos/dnc-logo-on-dark.svg`; add `dnc-logo-on-light.svg` and the shield
      `dnc-shield-white.png` (symbol).
-   - **Text styles / fonts:** upload all `.ttf` from `fonts/`. Headline = Bricolage Grotesque 800,
+   - **Text styles / fonts:** upload all `.ttf` from `fonts/`. **Caption = Hacen Saudi Arabia XL** (primary on-video text), Headline = Bricolage Grotesque 800,
      body = Inter 400, label = DM Mono 500; Arabic headline = Alexandria 700, Arabic body = Cairo 400.
    - **Files:** drop the images in `reference/`.
    - **Rules:** paste the block below, and attach `brand-guide.pdf`.
@@ -42,6 +43,7 @@ Dark grounds (navy #062C4A or night #151109). Headlines bold UPPERCASE, alternat
 Signature shape: sharp amber diagonal zig-zag across navy. Angular, never rounded blobs.
 One CTA per frame: amber or cyan block, navy bold uppercase text.
 Eyebrow labels: DM Mono, amber, uppercase, letter-spaced.
+On-video captions (primary): Hacen Saudi Arabia XL, two centered lines: small sky-blue lead line (#82C2E4 to #4D98C3) over a big yellow-to-amber punch line (#F7E960 to #EEAE3E), hairline #051217 outline + soft dark glow. Match reference/caption-style-reference.png.
 Arabic: Alexandria bold headlines, Cairo body, RTL, Egyptian Arabic coach voice.
 Logo only from the kit files; never redraw or recolor. Logo orange #F58A29 stays inside the logo.
 Shield mark small in the top-right corner.
@@ -57,5 +59,6 @@ Never invent numbers or claims; only quote the site (e.g. "40,000+ active client
 
 ## Open questions (for Abdullah / client)
 
+- Hacen Saudi Arabia (caption font) licence not verified; it is the font in the supplied reference. Confirm before public/commercial use.
 - Official brand guide or font licences from Diet & Cheat? The fonts here are what the live site loads.
 - Video references you will send: they may move the default from the site look to the social (HUD) variant.
