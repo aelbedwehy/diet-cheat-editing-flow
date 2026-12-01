@@ -5,8 +5,8 @@ Edit Diet & Cheat videos on-brand with [HyperFrames Studio](https://hyperframes.
 ## Get started
 
 ```bash
-git clone <this repo>
-cd <repo folder>
+git clone https://github.com/aelbedwehy/diet-cheat-editing-flow.git
+cd diet-cheat-editing-flow
 ```
 
 Open the folder in **Claude Code** or **Codex** and type **`start`**.
