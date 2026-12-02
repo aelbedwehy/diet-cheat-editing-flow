@@ -1,9 +1,13 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="captions.css">
-<style>body{margin:0;width:1412px;height:628px;display:flex;background:#1b1b1b}
+<style>body{margin:0;width:2118px;height:628px;display:flex;background:#1b1b1b}
 .half{width:706px;height:628px;position:relative;background:url(reference/caption-style-reference.png) center/cover}
-.half.ours::after{content:"";position:absolute;inset:0;background:rgba(20,20,20,.0)}
+.ours{background:#3a3f45}
 .ours .dnc-caption{position:absolute;left:0;right:0;top:150px;font-size:118px}
-.tag{position:absolute;bottom:8px;left:8px;font:600 18px sans-serif;color:#fff;background:#000a;padding:4px 8px}
-.ours{background:#3a3f45}</style></head>
+.ours .dnc-caption--landscape{font-size:72px;top:200px}
+.dnc-w.off{opacity:.0}
+.tag{position:absolute;bottom:8px;left:8px;font:600 18px sans-serif;color:#fff;background:#000a;padding:4px 8px}</style></head>
 <body><div class="half"><span class="tag">reference</span></div>
-<div class="half ours"><div class="dnc-caption"><span class="dnc-lead">قالت</span><span class="dnc-punch">في كتابها</span></div><span class="tag">captions.css</span></div></body></html>
+<div class="half ours"><div class="dnc-caption"><span class="dnc-lead">قالت</span><span class="dnc-punch">في كتابها</span></div><span class="tag">short · 1–2 words</span></div>
+<div class="half ours"><div class="dnc-caption dnc-caption--landscape">
+<span class="dnc-lead"><span class="dnc-w">قالت</span> <span class="dnc-w">في</span></span>
+<span class="dnc-punch"><span class="dnc-w">كتابها</span> <span class="dnc-w off">الأخير</span></span></div><span class="tag">long-form · word by word (3 of 4 shown)</span></div></body></html>

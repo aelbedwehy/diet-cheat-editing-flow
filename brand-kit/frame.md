@@ -39,7 +39,10 @@ logos:
   on_dark_png: logos/dnc-logo-on-dark-2400.png   # transparent PNG render of on_dark
   on_light_png: logos/dnc-logo-on-light-2400.png # transparent PNG render of on_light
   app_icon: logos/dnc-app-icon-512.png  # official site icon: shield on navy circle
-  mark: logos/dnc-shield-white.png       # white shield only, for corner watermark
+  mark_on_dark: logos/dnc-mark-on-dark.svg    # current shield mark (white + orange heart), cut from the official logo; corner watermark
+  mark_on_light: logos/dnc-mark-on-light.svg
+  mark_on_dark_png: logos/dnc-mark-on-dark-1080.png
+  retired: the plain white shield without the heart is the OLD logo; never use it
 ---
 
 # Diet & Cheat — video design spec
@@ -62,9 +65,13 @@ and workout plans with daily coach follow-up, all in one app). Cairo-based.
 - **On-video captions and Arabic headlines (primary):** Hacen Saudi Arabia XL, two lines centered:
   a small sky-blue lead line (`#82C2E4`→`#4D98C3`) over a big yellow→amber punch line
   (`#F7E960`→`#EEAE3E`), hairline `#051217` outline + soft dark glow. Use `captions.css` as is.
+  This is the only caption style.
+- **Caption pacing:** shorts = 1 word on screen at a time, 2 at most. Long-form = a longer
+  phrase that appears word by word with the speech.
+- **No captions** while a motion graphic or on-screen text is showing.
 - Arabic UI/body text: Alexandria bold for secondary headings, Cairo for body, right-to-left. Brand in Arabic: «دايت اند شيت».
   Audience voice: Egyptian Arabic, direct light coach tone.
-- Logo: on-dark version over navy/night; on-light version over cream. Shield mark as a small
+- Logo: on-dark version over navy/night; on-light version over cream. Shield mark (`dnc-mark-on-dark.svg`, with the orange heart) as a small
   top-right watermark (the carousel identity fixes it there).
 - Instagram-style nutrition explainers may use the **social variant** palette (cinematic HUD:
   dark stone ground, gold + cyan HUD lines, realistic food under rim light).

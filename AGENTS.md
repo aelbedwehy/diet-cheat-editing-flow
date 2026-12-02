@@ -20,7 +20,13 @@ Use the `download-video` skill (`skills/download-video/SKILL.md`): it saves the 
 
 ## Rules
 
-- On-video text uses the primary caption style: `brand-kit/captions.css` (Hacen Saudi Arabia XL, blue lead line + yellow→amber punch line).
+- Captions: only `brand-kit/captions.css` (Hacen Saudi Arabia XL, blue lead line + yellow→amber punch line).
+  Shorts: 1 word per caption, 2 max. Long-form: longer phrase revealed word by word.
+  No captions while a motion graphic or on-screen text is showing.
+- After captions are done, run a review loop until a pass finds nothing: check every word against the
+  transcript (spelling, timing, nothing missing), word count per caption, no caption over graphics,
+  nothing off-frame or over the face (`hyperframes snapshot`). Fix, then review again.
+- Logo: `dnc-logo-on-dark.svg` / `dnc-mark-on-dark.svg` (shield with orange heart). The plain white shield is the old logo.
 - `brand-kit/frame.md` is the brand truth: exact hex and fonts, never approximate. Logos only from
   `brand-kit/logos/`; never redraw or generate them.
 - Never invent numbers, prices, or health claims. Quote dietncheat.com only, and confirm prices first.

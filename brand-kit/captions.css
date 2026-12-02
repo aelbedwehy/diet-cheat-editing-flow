@@ -1,6 +1,15 @@
-/* Diet & Cheat — primary caption style (from reference/caption-style-reference.png, measured 2026-12-02).
+/* Diet & Cheat — the ONLY caption style (approved by Abdullah 2026-12-02; reference/caption-style-reference.png).
    Two lines: small sky-blue lead line on top, big yellow→amber punch line below.
-   Use in HyperFrames compositions: <div class="dnc-caption"><span class="dnc-lead">قالت</span><span class="dnc-punch">في كتابها</span></div> */
+   Pacing rules (shorts: 1 word, max 2; long-form: phrase revealed word by word) live in video-style.md.
+
+   Short (1 word):   <div class="dnc-caption"><span class="dnc-punch">الإندومي</span></div>
+   Short (2 words):  <div class="dnc-caption"><span class="dnc-lead">قالت</span><span class="dnc-punch">كتابها</span></div>
+   Long-form (word by word; each .dnc-w is revealed at its own word start, whole group exits together):
+     <div class="dnc-caption dnc-caption--landscape">
+       <span class="dnc-lead"><span class="dnc-w">قالت</span> <span class="dnc-w">في</span></span>
+       <span class="dnc-punch"><span class="dnc-w">كتابها</span> <span class="dnc-w">الأخير</span></span>
+     </div>
+   Animate .dnc-w opacity (never the line AND its words: opacities multiply). */
 
 @font-face { font-family: "Hacen Saudi Arabia XL"; src: url("fonts/HacenSaudiArabia-XL.ttf") format("truetype"); }
 
@@ -17,8 +26,11 @@
   font-size: 120px;              /* punch line on a 1080×1920 frame; scale with the frame */
 }
 
+.dnc-caption--landscape { font-size: 84px; }   /* long-form 1920×1080: longer lines, smaller type */
+
 .dnc-lead,
-.dnc-punch {
+.dnc-punch,
+.dnc-w {
   display: block;
   padding: 0.15em 0.1em 0.3em;                       /* keep dots and descenders inside the gradient */
   margin: -0.15em 0 -0.3em;
@@ -38,3 +50,19 @@
 .dnc-punch {                                          /* yellow → amber punch line */
   background-image: linear-gradient(180deg, #F7E960 0%, #F5DA56 35%, #F2C448 70%, #EEAE3E 100%);
 }
+
+/* Word-by-word: the gradient moves onto each word (a fill must sit on the innermost text span),
+   the line itself paints nothing. */
+.dnc-lead:has(> .dnc-w),
+.dnc-punch:has(> .dnc-w) {
+  background: none;
+  -webkit-text-stroke: 0;
+  filter: none;
+  color: transparent;
+}
+.dnc-w {
+  display: inline-block;
+  margin-inline: 0;
+}
+.dnc-lead > .dnc-w  { background-image: linear-gradient(180deg, #82C2E4 0%, #67B1DB 50%, #4D98C3 100%); }
+.dnc-punch > .dnc-w { background-image: linear-gradient(180deg, #F7E960 0%, #F5DA56 35%, #F2C448 70%, #EEAE3E 100%); }

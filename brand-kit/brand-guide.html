@@ -37,6 +37,10 @@ ul { padding-left: 4mm; font-size: 9.5pt; line-height: 1.55; }
 .yes li::marker { content: "✓  "; color: var(--cyan); }
 .cta { display: inline-block; background: var(--amber); color: var(--navy); font: 800 13pt "Bricolage Grotesque"; padding: 3mm 7mm; border-radius: 2.5mm; }
 .ar { font-family: Alexandria; direction: rtl; }
+.steps { padding-left: 5mm; font-size: 10pt; line-height: 1.55; }
+.steps li { margin-bottom: 2mm; }
+.steps b { color: var(--amber); font-weight: 600; }
+.note { font-size: 9.5pt; line-height: 1.5; margin-bottom: 2mm; opacity: .9; }
 .foot { position: absolute; bottom: 9mm; left: 18mm; font: 500 7.5pt "DM Mono"; opacity: .6; }
 </style>
 </head>
@@ -79,6 +83,7 @@ ul { padding-left: 4mm; font-size: 9.5pt; line-height: 1.55; }
         <li>One CTA per frame: amber/cyan block, navy text.</li>
         <li>Logo from the kit files; shield mark small, top-right.</li>
         <li>On-video text: Hacen captions, blue lead line + yellow→amber punch line.</li>
+        <li>Shorts: 1 word per caption (2 max). Long-form: phrase revealed word by word. No captions over motion graphics.</li>
         <li>Arabic in Egyptian coach voice, RTL; Alexandria + Cairo for secondary text.</li>
       </ul>
       <ul class="no" style="margin-top:4mm">
@@ -97,6 +102,47 @@ ul { padding-left: 4mm; font-size: 9.5pt; line-height: 1.55; }
     </div>
   </div>
   <p class="foot">Single source of truth: frame.md</p>
+</section>
+
+<section class="page p1">
+  <p class="eyebrow">For the editing agent</p>
+  <h2>Read this <span class="a">before you edit<span class="c">.</span></span></h2>
+  <div class="grid">
+    <div>
+      <p class="eyebrow">1 · Read first, in this order</p>
+      <ol class="steps">
+        <li><b>frame.md</b>: the single source of brand truth. Copy hex values and font families exactly; never approximate.</li>
+        <li><b>captions.css</b>: the only caption style. Use it as is.</li>
+        <li><b>reference/caption-style-reference.png</b>: what the captions must look like.</li>
+        <li><b>logos/</b>: use only these files. Main logo <b>dnc-logo-on-dark.svg</b>; corner mark <b>dnc-mark-on-dark.svg</b> (shield with the orange heart). The plain white shield without the heart is the old logo: never use it.</li>
+      </ol>
+      <p class="eyebrow" style="margin-top:6mm">2 · Captions</p>
+      <ul class="yes">
+        <li>Shorts: 1 word per caption, 2 at most.</li>
+        <li>Long-form: a longer phrase that appears word by word with the speech.</li>
+        <li>No captions while a motion graphic or on-screen text is showing.</li>
+        <li>Never over the speaker's face; inside the safe area.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">3 · Review loop (required)</p>
+      <p class="note">When the captions are done, review them, fix, and review again until a full pass finds nothing:</p>
+      <ul class="yes">
+        <li>Every word matches the transcript: spelling, timing, nothing missing or extra.</li>
+        <li>Word count per caption follows the rule for this format.</li>
+        <li>No caption overlaps a graphic or on-screen text.</li>
+        <li>Nothing off-frame, clipped, or over the face (check snapshots).</li>
+        <li>Colors and font match captions.css exactly.</li>
+      </ul>
+      <p class="eyebrow" style="margin-top:6mm">4 · Never</p>
+      <ul class="no">
+        <li>Invent numbers, prices, or health claims. Quote dietncheat.com only.</li>
+        <li>Redraw, recolor, or generate the logo.</li>
+        <li>Publish or upload anything without an explicit request.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot">If anything here conflicts with frame.md, frame.md wins.</p>
 </section>
 </body>
 </html>
