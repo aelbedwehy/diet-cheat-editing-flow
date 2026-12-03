@@ -1,0 +1,80 @@
+/* Adham personal — on-screen text styles. Numbers measured from the 4 reference reels (STYLE.md §2).
+   Copy into the project as assets/adham.css (styles/use.sh does it); fonts sit in assets/fonts/.
+   Sizes are in px for the canvas named in each block; scale with the canvas height.
+   GSAP rule: animate the OUTER element (.ap-cap, .ap-title, .ap-keyword); the inner span may
+   carry a CSS transform (vibes skew), so never tween the inner span's transform. */
+
+/* Main face of the style = Simplified Arabic Bold (identified glyph-for-glyph in 3 of the 4 reels).
+   It is a Monotype/Microsoft font, so it is NOT in git: styles/adham-personal/fonts/local.sh puts a copy
+   into the project as fonts/ap-arabic-bold.ttf (your licensed Simplified Arabic Bold if present,
+   else macOS Arial Bold, whose Arabic glyphs are the same design). */
+@font-face { font-family: "AP Arabic"; font-weight: 700; src: url("fonts/ap-arabic-bold.ttf") format("truetype"); }
+@font-face { font-family: "Hacen Saudi Arabia XL"; src: url("fonts/HacenSaudiArabia-XL.ttf") format("truetype"); }
+
+:root {
+  --ap-white: #FFFFFF;
+  --ap-red: #F93001;      /* podcast hook title (صناعة هجص) */
+  --ap-pink: #F8C4C3;     /* podcast title + chapter keyword (شريك حياتك) */
+  --ap-scan: #E5E5E5;     /* tape title */
+  --ap-shadow: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- captions (all formats): white, no box, no stroke, soft shadow ---------- */
+.ap-cap {
+  position: absolute; left: 0; right: 0;          /* full width + text-align: never translateX(-50%) */
+  direction: rtl; text-align: center; white-space: nowrap;
+  color: var(--ap-white);
+  line-height: 1; overflow: visible;
+  text-shadow: 0 0.04em 0.08em var(--ap-shadow);
+}
+.ap-cap > span { display: inline-block; }
+
+/* podcast 4:3 (1440×1080) and 16:9 (1920×1080). Ink ≈ 7.7–8.3 % of H → font-size ≈ 0.105·H */
+.ap-cap--podcast-center { font: 700 130px "AP Arabic"; top: 478px; -webkit-text-stroke: 0.035em #FFF; word-spacing: -0.15em; }  /* 4:3: ink centre y = 53 % H; stroke = the editor's faux bold */
+.ap-cap--podcast-low    { font: 700 140px "AP Arabic"; bottom: 30px; -webkit-text-stroke: 0.03em #FFF; }   /* 16:9 sofa: ink bottom at 93.7 % H */
+
+/* vibes 1080×1920 split: caption sits ON the seam (y 960). Ink 84 px → font-size 92 px */
+.ap-cap--vibes { font: 400 100px "Hacen Saudi Arabia XL"; top: 884px; text-shadow: -0.03em 0.05em 0.04em rgba(0,0,0,0.75); }
+.ap-cap--vibes > span { transform: skewX(-12deg); }
+/* vertical single frame (one speaker): same face as the split caption, placed under the chin. Set --cap-top per video. */
+.ap-cap--vertical { font: 400 100px "Hacen Saudi Arabia XL"; top: var(--cap-top, 1130px); text-shadow: -0.03em 0.05em 0.04em rgba(0,0,0,0.75), 0 0 0.18em rgba(0,0,0,0.55); }
+.ap-cap--vertical > span { transform: skewX(-12deg); }   /* shortcut: the reference face is an unidentified italic display font; Hacen XL slanted is the closest found. Swap the family when the real one is known. */
+
+/* tape 1080×1920: small caption INSIDE the CRT window bottom. Ink 53 px → font-size 58 px */
+.ap-cap--tape { font: 700 58px "AP Arabic"; top: 1188px; }
+
+/* ---------- titles ---------- */
+.ap-title { position: absolute; direction: rtl; white-space: nowrap; line-height: 1; }
+
+/* Red hook title (4:3): small white kicker above, giant red word with kashida (هجـــص). */
+.ap-title--red { left: 62px; top: 215px; text-align: right; width: 942px; }
+.ap-title--red .ap-kicker { display: block; font: 700 80px "AP Arabic"; -webkit-text-stroke: 0.04em #FFF; color: var(--ap-white); margin-right: 420px; }
+.ap-title--red .ap-main   { display: block; font: 700 300px "AP Arabic"; -webkit-text-stroke: 0.04em var(--ap-red); color: var(--ap-red); margin-top: -140px; }
+
+/* Pink top title (16:9): one line, ink 17 % H at the top. */
+.ap-title--pink { left: 0; right: 0; top: 18px; text-align: center; font: 700 176px "AP Arabic"; -webkit-text-stroke: 0.03em var(--ap-pink); color: var(--ap-pink); }
+
+/* Chapter keyword (16:9): one word, ink ≈ 40 % H, centred at y 55 %. Only during its own cut-away shot. */
+.ap-keyword { position: absolute; left: 0; right: 0; top: 240px; text-align: center; direction: rtl; white-space: nowrap;
+  font: 700 700px "AP Arabic"; -webkit-text-stroke: 0.03em var(--ap-pink); line-height: 1; color: var(--ap-pink); }
+
+/* Tape title (1080×1920): two lines over black, scan-line texture. */
+.ap-title--tape { left: 0; right: 0; top: 352px; text-align: center; }
+.ap-title--tape span {
+  display: block; font: 700 120px "AP Arabic"; line-height: 1;
+  background: repeating-linear-gradient(180deg, var(--ap-scan) 0 3px, rgba(229,229,229,0.25) 3px 5px);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ap-title--tape span + span { font-size: 78px; }
+
+/* ---------- layouts ---------- */
+/* vibes: host top half, guest bottom half, hard seam, no border. */
+.ap-split-top, .ap-split-bottom { position: absolute; left: 0; width: 1080px; height: 960px; overflow: hidden; }
+.ap-split-top { top: 0; } .ap-split-bottom { top: 960px; }
+.ap-split-top video, .ap-split-bottom video { width: 100%; height: 100%; object-fit: cover; }
+
+/* tape: black canvas, 4:3 CRT window with rounded corners and an inner vignette. */
+.ap-crt { position: absolute; left: 140px; top: 655px; width: 805px; height: 615px; border-radius: 34px; overflow: hidden;
+  box-shadow: 0 0 40px rgba(0,0,0,0.9); }
+.ap-crt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 60px 18px rgba(0,0,0,0.85); }  /* vignette above the video */
+.ap-crt video { width: 100%; height: 100%; object-fit: cover; }

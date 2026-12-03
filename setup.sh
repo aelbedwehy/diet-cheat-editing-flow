@@ -75,7 +75,7 @@ if [ $WITH_TTS = 1 ]; then
 fi
 
 echo "Project"
-need "Brand kit"     "test -f '$HERE/brand-kit/frame.md' && echo brand-kit/frame.md" "false" 1
+need "Brand kit"     "test -f '$HERE/styles/diet-cheat/frame.md' && echo styles/diet-cheat/frame.md" "false" 1
 [ $CHECK_ONLY = 1 ] || mkdir -p "$HERE/inbox" "$HERE/exports"
 
 echo

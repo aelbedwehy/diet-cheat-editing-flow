@@ -14,6 +14,6 @@ The agent checks your Mac, installs what is missing (after asking), and walks yo
 
 No agent? Run `bash setup.sh`, then follow [`START.md`](START.md).
 
-Contents: [`START.md`](START.md) (tools + steps) · `setup.sh` · [`brand-kit/`](brand-kit/README.md) · [`AGENTS.md`](AGENTS.md) (agent rules).
+Contents: [`START.md`](START.md) (tools + steps) · `setup.sh` · [`styles/`](styles/README.md) · [`AGENTS.md`](AGENTS.md) (agent rules).
 
-Brand assets (logos, brand kit) belong to Diet & Cheat and are here for the team's editing work only. Fonts: see `brand-kit/fonts/` (OFL licences included; Hacen licence not verified).
+Brand assets (logos, brand kit) belong to Diet & Cheat and are here for the team's editing work only. Fonts: see `styles/*/fonts/` (OFL licences included; Hacen licence not verified).

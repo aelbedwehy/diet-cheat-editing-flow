@@ -1,0 +1,24 @@
+<template>
+  <link rel="stylesheet" href="assets/adham.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <div data-hf-id="hf-4dmo" id="root" data-composition-id="montage" data-width="1080" data-height="1920">
+    <img data-hf-id="hf-hsj4" id="ill-convoy" class="clip" src="assets/HeyGen image f3bb3060 1.png" alt="" data-start="0.0" data-duration="1.5" data-track-index="0" />
+    <img data-hf-id="hf-pm4o" id="ill-truck" class="clip" src="assets/HeyGen image d54111c5 1.png" alt="" data-start="1.5" data-duration="1.5" data-track-index="1" />
+    <img data-hf-id="hf-4q0h" id="ill-crowd" class="clip" src="assets/HeyGen image e27ecebb 1.png" alt="" data-start="3.0" data-duration="1.5" data-track-index="0" />
+    <img data-hf-id="hf-il5v" id="ill-pits" class="clip" src="assets/HeyGen image 724f3133 1.png" alt="" data-start="4.5" data-duration="1.5" data-track-index="1" />
+    <img data-hf-id="hf-b352" id="ill-gold" class="clip" src="assets/HeyGen image c83b5ac3 1.png" alt="" data-start="6.0" data-duration="1.5" data-track-index="0" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ill-convoy", { scale: 1.18, x: 30 }, { scale: 1.04, x: 0, duration: 1.5, ease: "power2.out" }, 0.0);
+    tl.fromTo("#ill-truck", { scale: 1.02 }, { scale: 1.16, duration: 1.5, ease: "power1.in" }, 1.5);
+    tl.fromTo("#ill-crowd", { scale: 1.12, y: -40 }, { scale: 1.12, y: 30, duration: 1.5, ease: "none" }, 3.0);
+    tl.fromTo("#ill-pits", { scale: 1.2, x: -30 }, { scale: 1.05, x: 20, duration: 1.5, ease: "power2.out" }, 4.5);
+    tl.fromTo("#ill-gold", { scale: 1.0 }, { scale: 1.18, duration: 1.5, ease: "power2.in" }, 6.0);
+    tl.set({}, {}, 7.5);
+    window.__timelines["montage"] = tl;
+  </script>
+</template>

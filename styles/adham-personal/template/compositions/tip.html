@@ -1,0 +1,52 @@
+<template>
+  <link rel="stylesheet" href="assets/adham.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Hacen Saudi Arabia XL"; direction: rtl; color: #fff; }
+    #tp-top { position: absolute; inset: 0 0 auto 0; height: 600px; background: none; }
+    #tp-bot { position: absolute; inset: auto 0 0 0; height: 1000px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.9) 55%); }
+    #tp-tag { position: absolute; top: 1090px; left: 120px; right: 220px; text-align: center; font-weight: 400; font-size: 60px; color: #F8C4C3; letter-spacing: .02em; }
+    #tp-tag b { color: #F93001; }
+    .tp-row { position: absolute; right: 200px; left: 120px; font-weight: 400; line-height: 1; white-space: nowrap; display: flex; align-items: baseline; gap: 26px; }
+    .tp-num { font-size: 140px; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .tp-unit { font-size: 66px; color: #fff; }
+    #tp-r1 { top: 1200px; } #tp-r1 .tp-num { color: #F93001; }
+    #tp-r2 { top: 1370px; } #tp-r2 .tp-num { color: #F8C4C3; }
+    #tp-loc { position: absolute; top: 1530px; left: 90px; right: 190px; text-align: center; }
+    #tp-loc span { display: inline-block; background: #F93001; color: #FFFFFF; font-weight: 400; font-size: 56px; padding: 2px 30px 10px; }
+    #tp-name { position: absolute; top: 1200px; left: 90px; right: 190px; text-align: center; font-weight: 400; line-height: 1.05; }
+    #tp-name small { display: block; font-size: 70px; margin-bottom: 18px; color: #fff; }
+    #tp-name strong { display: block; font-size: 190px; color: #F93001; -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+  </style>
+  <div data-hf-id="hf-fi5x" id="root" data-composition-id="tip" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div data-hf-id="hf-d8yv" id="tp-top"></div>
+    <div data-hf-id="hf-odup" id="tp-bot"></div>
+    <div data-hf-id="hf-rzyp" id="tp-tag">الإخبارية <b data-hf-id="hf-cufq">·</b> ديسمبر ٢٠٢٢</div>
+    <div data-hf-id="hf-706h" id="tp-r1" class="tp-row"><span data-hf-id="hf-3kuu" class="tp-num" id="tp-n1">٠</span><span data-hf-id="hf-waiu" class="tp-unit" id="tp-u1">عربية دفع رباعي</span></div>
+    <div data-hf-id="hf-ayai" id="tp-r2" class="tp-row"><span data-hf-id="hf-hv73" class="tp-num" id="tp-n2">٣٠–٤٠</span><span data-hf-id="hf-xz1h" class="tp-unit" id="tp-u2">فرد</span></div>
+    <div data-hf-id="hf-m04k" id="tp-loc"><span data-hf-id="hf-menn">شمال غرب شلاتين</span></div>
+    <div data-hf-id="hf-89d7" id="tp-name"><small data-hf-id="hf-3cnc">بيتقال عليهم</small><strong data-hf-id="hf-u9li">الدهّابة.</strong></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const ar = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+    const n1 = document.getElementById("tp-n1");
+    tl.fromTo(["#tp-top", "#tp-bot"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    tl.fromTo("#tp-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.3);
+    // 12 vehicles
+    tl.fromTo("#tp-r1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 2.75);
+    const c1 = { v: 0 };
+    tl.fromTo(c1, { v: 0 }, { v: 12, duration: 0.6, ease: "power2.out", onUpdate: () => { n1.textContent = ar(Math.round(c1.v)); } }, 2.8);
+    tl.fromTo("#tp-u1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.95);
+    // 30-40 people
+    tl.fromTo("#tp-r2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 6.95);
+    tl.fromTo("#tp-u2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 8.0);
+    // location
+    tl.fromTo("#tp-loc", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.4, ease: "power3.out" }, 11.45);
+    // swap to the name
+    tl.to(["#tp-r1", "#tp-r2", "#tp-loc", "#tp-tag"], { opacity: 0, filter: "blur(10px)", duration: 0.15 }, 13.3);
+    tl.fromTo("#tp-name small", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.18 }, 13.6);
+    tl.fromTo("#tp-name strong", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 13.92);
+    tl.to("#tp-name", { opacity: 0, filter: "blur(10px)", duration: 0.08 }, 15.2);
+    window.__timelines["tip"] = tl;
+  </script>
+</template>

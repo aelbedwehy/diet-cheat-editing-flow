@@ -1,6 +1,6 @@
 # Prompt for the HyperFrames agent (Framey)
 
-Drag this whole `brand-kit` folder (or all its files) into a HyperFrames chat, then paste:
+Drag this whole `styles/diet-cheat` folder (or all its files) into a HyperFrames chat, then paste:
 
 ```text
 Create a new brand kit named "Diet & Cheat" from the files I dropped. frame.md is the single source of brand truth: copy its hex values and font families exactly, do not approximate.

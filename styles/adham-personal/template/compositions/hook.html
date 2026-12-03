@@ -1,0 +1,33 @@
+<template>
+  <link rel="stylesheet" href="assets/adham.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Hacen Saudi Arabia XL"; direction: rtl; color: #fff; }
+    #hk-shade { position: absolute; inset: 0; background: rgba(0,0,0,.5); opacity: 0; }
+    #hk-wrap { position: absolute; top: 1150px; left: 90px; right: 190px; text-align: center; line-height: 1.1; }
+    .hk-block { display: inline-block; font-size: 150px; padding: 0 44px 20px; }
+    #hk-a { background: #F8C4C3; color: #000; }
+    #hk-not { font-size: 84px; margin: 8px 0; -webkit-text-stroke: 5px #000; paint-order: stroke fill; }
+    #hk-b-wrap { position: relative; display: inline-block; }
+    #hk-b { background: #F93001; color: #fff; }
+    #hk-strike { position: absolute; left: -24px; right: -24px; top: 38%; height: 12px; background: #000; transform-origin: right center; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="hk-shade"></div>
+    <div id="hk-wrap" data-layout-allow-overlap>
+      <div><span id="hk-a" class="hk-block">القبض</span></div>
+      <div id="hk-not">وليس</div>
+      <div><span id="hk-b-wrap"><span id="hk-b" class="hk-block">القضاء.</span><span id="hk-strike"></span></span></div>
+    </div>
+  </div>
+  <script>
+    // cold-open hit on the speaker's own words: القبض (2.07) · وليس (2.67) · القضاء. (2.97)
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-shade", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 2.05);
+    tl.fromTo("#hk-a", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.in" }, 2.05);
+    tl.fromTo("#hk-not", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12 }, 2.65);
+    tl.fromTo("#hk-b", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.in" }, 2.95);
+    tl.fromTo("#hk-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power3.out" }, 3.12);
+    tl.set({}, {}, 3.36);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

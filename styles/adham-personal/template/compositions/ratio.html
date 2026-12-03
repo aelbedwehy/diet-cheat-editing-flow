@@ -1,0 +1,52 @@
+<template>
+  <link rel="stylesheet" href="assets/adham.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Hacen Saudi Arabia XL"; direction: rtl; color: #fff; }
+    #rt-panel { position: absolute; left: 100px; right: 190px; top: 1230px; background: rgba(0,0,0,.82); border-top: 12px solid #F93001; padding: 18px 12px 26px; }
+    .rt-cols { display: flex; justify-content: space-between; align-items: flex-start; }
+    .rt-col { width: 320px; text-align: center; }
+    .rt-num { font-weight: 400; font-size: 100px; line-height: 1; white-space: nowrap; }
+    #rt-us .rt-num { color: #F8C4C3; } #rt-them .rt-num { color: #F93001; }
+    .rt-lab { font-weight: 400; font-size: 40px; margin-top: 6px; white-space: nowrap; }
+    .rt-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+    #rt-us .rt-dots span { width: 38px; height: 38px; background: #F8C4C3; }
+    #rt-them .rt-dots span { width: 20px; height: 20px; background: #F93001; }
+    #rt-vs { font-family: "Hacen Saudi Arabia XL"; font-weight: 400; font-size: 60px; color: #fff; padding-top: 40px; }
+    #rt-tag { position: absolute; top: 1130px; left: 90px; right: 190px; text-align: center; }
+    #rt-tag span { display: inline-block; background: #F93001; color: #FFFFFF; font-family: "Hacen Saudi Arabia XL"; font-weight: 400; font-size: 50px; padding: 4px 26px 8px; letter-spacing: .08em; }
+  </style>
+  <div data-hf-id="hf-sv9f" id="root" data-composition-id="ratio" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div data-hf-id="hf-dspa" id="rt-panel">
+      <div data-hf-id="hf-enzi" class="rt-cols">
+        <div data-hf-id="hf-wj78" class="rt-col" id="rt-us">
+          <div data-hf-id="hf-o90h" class="rt-num">٦</div>
+          <div data-hf-id="hf-vaxo" class="rt-lab">قوات خاصة</div>
+          <div data-hf-id="hf-398v" class="rt-dots"><span data-hf-id="hf-uckh"></span><span data-hf-id="hf-l73p"></span><span data-hf-id="hf-me0s"></span><span data-hf-id="hf-lzpr"></span><span data-hf-id="hf-n6mu"></span><span data-hf-id="hf-msbt"></span></div>
+        </div>
+        <div data-hf-id="hf-6uxq" id="rt-vs">VS</div>
+        <div data-hf-id="hf-sb0m" class="rt-col" id="rt-them">
+          <div data-hf-id="hf-5imz" class="rt-num">٣٠–٤٠</div>
+          <div data-hf-id="hf-k9b5" class="rt-lab">مسلّح + ١٢ عربية</div>
+          <div data-hf-id="hf-mbvz" class="rt-dots">
+            <span data-hf-id="hf-nz8w"></span><span data-hf-id="hf-nkxv"></span><span data-hf-id="hf-ieyi"></span><span data-hf-id="hf-i0nh"></span><span data-hf-id="hf-1qzj"></span><span data-hf-id="hf-25ak"></span><span data-hf-id="hf-0ydh"></span><span data-hf-id="hf-1coi"></span><span data-hf-id="hf-3c7n"></span><span data-hf-id="hf-3qio"></span>
+            <span data-hf-id="hf-2jll"></span><span data-hf-id="hf-2xwm"></span><span data-hf-id="hf-ykjb"></span><span data-hf-id="hf-yyuc"></span><span data-hf-id="hf-1les"></span><span data-hf-id="hf-173r"></span><span data-hf-id="hf-0ssq"></span><span data-hf-id="hf-0ehp"></span><span data-hf-id="hf-36mw"></span><span data-hf-id="hf-2sbv"></span>
+            <span data-hf-id="hf-2e0u"></span><span data-hf-id="hf-1zpt"></span><span data-hf-id="hf-4rv0"></span><span data-hf-id="hf-4djz"></span><span data-hf-id="hf-nhv1"></span><span data-hf-id="hf-nw62"></span><span data-hf-id="hf-oah3"></span><span data-hf-id="hf-oos4"></span><span data-hf-id="hf-p335"></span><span data-hf-id="hf-phe6"></span>
+            <span data-hf-id="hf-pvp7"></span><span data-hf-id="hf-qa08"></span><span data-hf-id="hf-qob9"></span><span data-hf-id="hf-r2ma"></span><span data-hf-id="hf-0236"></span><span data-hf-id="hf-zns5"></span><span data-hf-id="hf-0up8"></span><span data-hf-id="hf-0ge7"></span><span data-hf-id="hf-1nba"></span><span data-hf-id="hf-1909"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-hf-id="hf-wpe4" id="rt-tag"><span data-hf-id="hf-s5g3">THE RATIO</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rt-panel", { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.5);
+    tl.fromTo("#rt-us .rt-num", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 1.55);
+    tl.fromTo("#rt-us .rt-dots span", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.15, stagger: 0.06, ease: "power3.out" }, 1.75);
+    tl.fromTo("#rt-them .rt-num", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 2.3);
+    tl.fromTo("#rt-them .rt-dots span", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.1, stagger: 0.025, ease: "power3.out" }, 2.45);
+    tl.fromTo("#rt-tag", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 4.45);
+    tl.to(["#rt-panel", "#rt-tag"], { opacity: 0, filter: "blur(10px)", duration: 0.12 }, 5.85);
+    window.__timelines["ratio"] = tl;
+  </script>
+</template>

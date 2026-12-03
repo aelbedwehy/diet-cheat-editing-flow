@@ -1,7 +1,25 @@
-# deitAndCheat Claude editing flow — agent rules
+# Editing flow (HyperFrames) — agent rules
 
-Editing flow for **Diet & Cheat** videos (Egyptian nutrition and fitness coaching, dietncheat.com).
-A teammate sends a video; this flow gets it edited on-brand in HyperFrames Studio.
+One repo, several **edit styles**. A teammate sends a video; this flow edits it in HyperFrames
+in the style they pick. Each style is a folder in [`styles/`](styles/README.md).
+
+| Style | Folder | For |
+| --- | --- | --- |
+| Diet & Cheat | [`styles/diet-cheat/`](styles/diet-cheat/STYLE.md) | Diet & Cheat brand videos (dietncheat.com) |
+| Adham personal | [`styles/adham-personal/`](styles/adham-personal/STYLE.md) | Adham's personal vlog / podcast clips (Adham_Vlogcast look) |
+| Shady Tarek | [`styles/shady-tarek/`](styles/shady-tarek/STYLE.md) | Short clips cut from a long talk, Shady_Tarek look: hush (reflective) or coach (teaching) mood + 12 motion presets |
+
+## Pick the style first (every edit)
+
+1. The user names a style ("adham personal", "دايت اند شيت", "ستايل أدهم") → use it.
+   No style named → ask: `أي ستايل؟ diet-cheat ولا adham-personal ولا shady-tarek؟`. Never guess, never mix two styles.
+2. Read `styles/<style>/STYLE.md` and `styles/<style>/frame.md` **completely** before touching the edit.
+   STYLE.md is the law for that video: its numbers are exact, its "Don't" list is binding.
+3. Set up the HyperFrames project with `bash styles/use.sh <style> <project-dir>`: it copies
+   `frame.md`, `STYLE.md`, the style's CSS and fonts into the project so the HyperFrames agent sees them.
+4. Before saying "done", run the style's **QA checklist** (end of its STYLE.md) and report each line
+   as pass/fail with evidence (`hyperframes check`, `hyperframes snapshot`). Fix, then run it again
+   until a pass finds nothing.
 
 ## When the user says "start" (or ابدأ / ستارت / setup)
 
@@ -17,30 +35,28 @@ Answer from START.md section 2 and 3, plus a fresh `bash setup.sh --check`. Do n
 ## When the user pastes a TikTok or Instagram link
 
 Use the `download-video` skill (`skills/download-video/SKILL.md`): it saves the video to `inbox/`.
+Links given as **style references** go to the style's `reference/` notes after analysis, not into an edit.
 
-## Rules
+## Rules for every style
 
-- Captions: only `brand-kit/captions.css` (Hacen Saudi Arabia XL, blue lead line + yellow→amber punch line).
-  Shorts: 1 word per caption, 2 max. Long-form: longer phrase revealed word by word.
-  No captions while a motion graphic or on-screen text is showing.
-- After captions are done, run a review loop until a pass finds nothing: check every word against the
-  transcript (spelling, timing, nothing missing), word count per caption, no caption over graphics,
-  nothing off-frame or over the face (`hyperframes snapshot`). Fix, then review again.
-- Logo: `dnc-logo-on-dark.svg` / `dnc-mark-on-dark.svg` (shield with orange heart). The plain white shield is the old logo.
-- `brand-kit/frame.md` is the brand truth: exact hex and fonts, never approximate. Logos only from
-  `brand-kit/logos/`; never redraw or generate them.
-- Never invent numbers, prices, or health claims. Quote dietncheat.com only, and confirm prices first.
+- Captions are checked word by word against the transcript (spelling, timing, nothing missing),
+  nothing off-frame or over a face (`hyperframes snapshot`). Review loop until a pass finds nothing.
+- Never invent numbers, prices, or health claims.
 - Never publish, upload, post, or send anything without an explicit request for that exact action.
 - Install only through `setup.sh`. Anything else: ask first.
 - Raw videos go in `inbox/`, renders in `exports/YYYY-MM-DD-<slug>/`. Both are git-ignored.
 - Reply in Egyptian Arabic unless the user writes in another language.
+
+## Add a new style
+
+Follow [`styles/README.md`](styles/README.md) → "Add a style". Then add its row to the table above.
 
 ## Repo map
 
 | Path | What |
 | --- | --- |
 | [`START.md`](START.md) | Tools, setup, how to start an edit |
+| [`styles/`](styles/README.md) | One folder per edit style (`STYLE.md` rules, `frame.md` tokens, CSS, fonts, references) + `use.sh` |
 | `skills/download-video/` | Skill: TikTok / Instagram link → `inbox/` (linked in `.claude/skills` and `.agents/skills`) |
 | `setup.sh` | Check + install tools (`--check` = report only) |
-| [`brand-kit/`](brand-kit/README.md) | HyperFrames brand kit: `frame.md`, logos, fonts, PDF guide, references, load steps |
 | `inbox/`, `exports/` | Local only (created by `setup.sh`) |

@@ -5,3 +5,5 @@ exports/
 *.mov
 *.m4a
 *.wav
+styles/*/fonts/local/
+styles/*/template/sfx/
